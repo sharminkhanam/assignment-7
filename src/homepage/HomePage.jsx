@@ -1,13 +1,14 @@
 import React from 'react';
 import Friends from '../components/homepages/Friends';
-import Stats from '../components/homepages/Stats';
+
 import Banner from '../components/homepages/banner/Banner';
+import Second from '../components/homepages/Second';
 
 const HomePage = () => {
     return (
         <div>
             <Banner/>
-          <Stats/>
+          <Second/>
           <Friends/>
         </div>
     );

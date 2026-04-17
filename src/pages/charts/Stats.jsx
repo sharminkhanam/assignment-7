@@ -12,7 +12,7 @@ import { useContext, useEffect, useState } from 'react';
 
 
 
-function Charts() {
+function Stats() {
   
     const [ setFriends] = useState([]);
     const [ setLoading] = useState(true)
@@ -34,19 +34,39 @@ function Charts() {
     }, [1000])
   const {star} = useContext(StatedContext);
   const counts = { Call: 0, Text: 0, Vedio: 0};
-  star.forEach(t=> counts[t.type]++)
 
-  const data = [
-  { name: 'Call', value:200,  fill: '#0088FE', },
-  { name: 'Text',  fill: '#FFBB28'},
-  { name: 'vedio', value: counts.Vedio,  fill: '#FF8042' },
+  star.forEach((t)=> {
+    if(t.type === "Call") counts.Call++;
+    if(t.type === "Text") counts.Text++;
+    if(t.type === "Video") counts.Video++;
+  }
+   )    
+    
+    
+
+
+
+
+
+const data = [
+  { name: 'Call', value: 400, fill: '#0088FE' },
+  { name: 'Text', value: 300, fill: '#00C49F' },
+  { name: 'Video', value: 300, fill: '#FFBB28' },
   
 ];
-  const COLORS = ['#0088FE',  '#FFBB28','#FF8042'];
+
   return (
-    <div className='container mx-auto flex justify-center my-12'>
-      <h2>Friend Charts</h2>
-         <PieChart style={{ width: '100%', maxWidth: '500px', maxHeight: '80vh', aspectRatio: 1 }} responsive>
+    <div className='container mx-auto flex justify-center my-12 border border-2 p-12'>
+      <div className='flex flex-col'>
+          <h2 className='font-bold text-3xl'>Friendship Analytics</h2>
+          <h3>By Interaction Type</h3>
+      </div>
+      
+     
+    
+         <PieChart style={{ width: '100%', maxWidth: '500px', maxHeight: '80vh', aspectRatio: 1 }}
+         className='items-cneter'>
+          
       <Pie
         data={data}
         innerRadius="80%"
@@ -61,17 +81,15 @@ function Charts() {
       
        
       />
-      {
-        data.map((entry, index)=>(<Cell key={index} fill={COLORS[index]}/>)
-          
-        )
-      }
+      
          <Legend/>
          <Tooltip/>
      
     </PieChart>
+    
+     
     </div>
    
   );
 }
-export default Charts;
+export default Stats;

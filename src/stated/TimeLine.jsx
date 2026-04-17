@@ -24,9 +24,9 @@ const TimeLine= () => {
 
   
   
-    return <div>
+    return <div >
 
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mt-6">
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mt-6 p-8">
         <input type="text"
         placeholder='Search by name...' 
         className='border p-2 mb-4 w-76 rounded' 
@@ -49,28 +49,26 @@ const TimeLine= () => {
         </div>
        
        
-        
-        {
+       <div className='container mx-auto p-12 gap-8'>
+             {
            
            filterData.length == 0 ? <h2>no Founds</h2> :filterData.map((item, ind)=> {
                 return <div key={ind}> 
                 
-                <div className=''>
-                    <div>
+                <div className=' border border-2 border-b-gray-800 shadow rounded-md w-100 space-y-4'>
+                    <div className=''>
+                         <div>
                         <img src={item.picture} alt="" />
                     </div>
                     <h1>{item.name}</h1>
                     <div>
                         
-                <h3>{item.date}</h3>
-                <h3>{item.email}</h3>
+                        <h3>{item.date}</h3>
+                        <h3>{item.email}</h3>
                     </div>
-                    
-                
-                </div>
-                
-
-                <h2>
+                    </div>
+                   
+                     <h2>
                     {item.type === "Call" && <IoCall /> }
                      {item.type === "Text" && <IoDocumentTextSharp />}
                      {item.type === "Viedo" && <FaVideo />}
@@ -78,12 +76,20 @@ const TimeLine= () => {
                      {item.title}
                      
                 </h2>
+                
+                </div>
+                
+
+               
                
 
                 </div>
             })
             
         }
+       </div>
+        
+       
     </div>
         
        

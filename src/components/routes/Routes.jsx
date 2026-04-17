@@ -3,11 +3,12 @@ import { createBrowserRouter } from "react-router";
 import MainLayout from "../../layout/MainLayout";
 import HomePage from "../../homepage/HomePage";
 import Friends from "../homepages/Friends";
-import Stats from "../homepages/Stats";
+
 import FriendDetails from "../../pages/friendDetails/FriendDetails";
 import TimeLine from "../../stated/TimeLine";
-import Charts from "../../pages/charts/Stats";
+
 import NotFoundPage from "../../notfoundpage/NotFoundPage";
+import Stats from "../../pages/charts/Stats";
 
  export const router = createBrowserRouter([
   {
@@ -27,10 +28,7 @@ import NotFoundPage from "../../notfoundpage/NotFoundPage";
         Component : FriendDetails
     },
   
-    {
-        path : '/stats',
-        Component : Stats
-    },
+  
     {
         path : '/timeline',
         Component : TimeLine

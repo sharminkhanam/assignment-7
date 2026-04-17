@@ -1,6 +1,6 @@
 import React from 'react';
 
-const Stats = () => {
+const Second = () => {
     return (
         <div className='container mx-auto mt-6'>
             <div className='grid grid-cols-4'>
@@ -38,4 +38,4 @@ const Stats = () => {
     );
 };
 
-export default Stats;
+export default Second;
