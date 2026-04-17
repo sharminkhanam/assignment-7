@@ -68,15 +68,21 @@ const FriendDetails = () => {
     return (
         <div className='container mx-auto '>
             <div className='flex gap-6 justify-center items-center'>
-                <div className='left bg-gray '>
-                    <img src={expectedFriend.picture} alt="picture" />
+                <div className='left bg-gray p-6 items-center'>
+                    <div className='bg-base-300 '>
+                        <div className='mx-auto p-6 items-center'>
+                            <img src={expectedFriend.picture} alt="picture" />
+                        </div>
+                          
                 <h3>{expectedFriend.name}</h3>
-            <p className={` px-3 py-1 rounded-full text-xs font-bold text-center  ${getStatus(expectedFriend.status)}`}>
+                <p className={` px-3 py-1 rounded-full text-xs font-bold text-center  ${getStatus(expectedFriend.status)}`}>
                 {expectedFriend.status}</p>
                 <p>{expectedFriend.bio}</p>
                 <p>{expectedFriend.email}</p>
+                    </div>
+                  
                
-                <div className='flex flex-col space-y-3'>
+                <div className='flex flex-col space-y-3 mt-5'>
                     <button className='btn bg-base-300'> <HiMiniBellSnooze /> Snooze 2 Weeks</button>
                     <button className='btn bg-base-300'> <IoIosArchive /> Archive</button>
                     <button className='btn bg-base-300 text-red-500'> <MdDelete className='text-red-500'/> Delete</button>
