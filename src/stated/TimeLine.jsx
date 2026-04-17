@@ -25,15 +25,36 @@ const TimeLine= () => {
   
   
     return <div >
-
+            <h2 className='font-bold text-3xl '>TimeLine</h2>
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mt-6 p-8">
-        <input type="text"
-        placeholder='Search by name...' 
-        className='border p-2 mb-4 w-76 rounded' 
-        value={search} onChange={(e)=> 
-        setSearch (e.target.value)}/>
-        <div className='flex gap-3 flex-wrap'> 
-             {
+
+        <div className='flex flex-col'>
+        
+
+        <select 
+        Value = {filter}
+        onChange={(e)=>setFilter(e.target.value)}
+        className='border p-2 rounded w-full md:w-40'
+        >
+             <option value="All">All</option>
+        <option value="Call">Call</option>
+        <option value="Text">Text</option>
+        <option value="Video">Video</option>
+        </select>
+
+        
+        </div>
+         
+
+       
+      
+        
+  
+  
+
+        <div className='flex text-left'> 
+
+                  {
         ["All","Call", "Text", "Video"].map((type)=>(
                 <button key={type} onClick={()=> setFilter(type)}
                 className={`px-3 py-1 border rounded ${filter === type ? "bg-blue-500 text-white" : ""}`}
@@ -43,6 +64,8 @@ const TimeLine= () => {
                 </button>
             ))
         }
+
+        
         </div>
         
        
@@ -63,7 +86,7 @@ const TimeLine= () => {
                     <h1>{item.name}</h1>
                     <div>
                         
-                        <h3>{item.date}</h3>
+                        <h3>{new Date(item.date).toLocaleDateString()}</h3>
                         <h3>{item.email}</h3>
                     </div>
                     </div>

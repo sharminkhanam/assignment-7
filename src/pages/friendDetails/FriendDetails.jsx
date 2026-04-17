@@ -51,7 +51,7 @@ const FriendDetails = () => {
             picture : expectedFriend.picture
         }
         setStar([...star, newAdded ]) ;
-        toast.success(`${expectedFriend.name} with ${type}` )
+        toast.success(`${type} with ${expectedFriend.name}  ` )
     }
 
 
