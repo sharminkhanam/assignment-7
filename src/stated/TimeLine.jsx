@@ -29,7 +29,11 @@ const TimeLine= () => {
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mt-6 p-8">
 
         <div className='flex flex-col'>
-        
+            <input type="text"
+        placeholder='filter timeline ...' 
+        className='border p-2 mb-4 w-76 rounded' 
+        value={search} onChange={(e)=> 
+        setSearch (e.target.value)}/>
 
         <select 
         Value = {filter}
@@ -40,33 +44,23 @@ const TimeLine= () => {
         <option value="Call">Call</option>
         <option value="Text">Text</option>
         <option value="Video">Video</option>
+        {
+            ["All","Call", "Text", "Video"].map((type)=>(
+                <optaion key={type} value={type}>{type}</optaion>
+            ))
+        }
         </select>
-
-        
         </div>
          
 
        
-      
+       
+
         
   
   
 
-        <div className='flex text-left'> 
-
-                  {
-        ["All","Call", "Text", "Video"].map((type)=>(
-                <button key={type} onClick={()=> setFilter(type)}
-                className={`px-3 py-1 border rounded ${filter === type ? "bg-blue-500 text-white" : ""}`}
-                >                       
-           
-                        {type}
-                </button>
-            ))
-        }
-
-        
-        </div>
+       
         
        
         </div>
