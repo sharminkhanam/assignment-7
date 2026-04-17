@@ -19,8 +19,8 @@ const Footer = () => {
     <div className="grid grid-flow-col gap-4">
         <div>
             <h2 className='font-bold text-2xl text-white'>Social Links</h2>
-            <div className='flex space-x-2'>
-                    <FaInstagramSquare  className='w-6 h-6'/>
+            <div className='flex space-x-2 text-white '>
+                    <FaInstagramSquare  className='w-6 h-6 '/>
                     <FaFacebook  className='w-6 h-6'/>
                     <BsTwitterX  className='w-6 h-6'/>
             </div>
