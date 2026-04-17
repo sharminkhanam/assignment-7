@@ -66,16 +66,16 @@ const FriendDetails = () => {
         if(status === "on-track") return"bg-green-300 text-white w-20 h-7";
     }
     return (
-        <div className='container mx-auto '>
-            <div className='flex gap-6 justify-center items-center'>
-                <div className='left bg-gray p-6 items-center'>
-                    <div className='bg-base-300 '>
+        <div className='container mx-auto p-12'>
+            <div className='flex gap-6 justify-center items-center mt-8 p-10'>
+                <div className=' items-center text-center'>
+                    <div className=' card card-body w-96 bg-base-300 rounded-md space-y-3'>
                         <div className='mx-auto p-6 items-center'>
-                            <img src={expectedFriend.picture} alt="picture" />
+                            <img src={expectedFriend.picture} alt="picture" className='max-w-md mx-auto'/>
                         </div>
                           
                 <h3>{expectedFriend.name}</h3>
-                <p className={` px-3 py-1 rounded-full text-xs font-bold text-center  ${getStatus(expectedFriend.status)}`}>
+                <p className={` px-3 py-1 rounded-full text-xs font-bold text-center ml-28 ${getStatus(expectedFriend.status)}`}>
                 {expectedFriend.status}</p>
                 <p>{expectedFriend.bio}</p>
                 <p>{expectedFriend.email}</p>
@@ -88,54 +88,64 @@ const FriendDetails = () => {
                     <button className='btn bg-base-300 text-red-500'> <MdDelete className='text-red-500'/> Delete</button>
                 </div>
                </div>
-                <div className='bg-red-200'>
-                <div className='grid grid-cols-3'>
-                    <div className='right'>
-                  
-                    <div className='flex'>
-                        
-                        <div className=" card-body items-center">
+               <div>
+                      <div className='flex space-x-5 '>
+                        <div className=" bg-gray-300 rounded-md card-body  items-center">
                             
                           
                             <p>{expectedFriend.days_since_contact}</p>
                             <h2>Days Since Contact</h2>
                         </div>
-                        <div className=" card card-body items-center">
+                        <div className=" bg-gray-300 rounded-md card-body items-center">
                             
                             <p >
                                 {expectedFriend.goal}</p>
                             <h2>Goals (Days)</h2>
                         </div>
-                        <div className="card-body items-center">
+                        <div className=" bg-gray-300 rounded-md card-body items-center">
                            
                             <p>{expectedFriend.next_due_date}</p>
                             <h2>Next Due</h2>
                         </div>
-                    </div>
-                    </div>
-                        
-                </div>
-                 
-                    <div className='flex justify-between'>
-                            <div>
-                                <h4>Relationship Goal</h4>
+                      </div>
+                           <div className='flex mt-6 bg-gray-200 p-4'>
+                            <div className='space-y-2'>
+                            <h4>Relationship Goal</h4>
                             <p>Connect every 30 days</p>
                             </div>
-                              <div>
-                            <button>Edit</button>
+                              <div className='mt-3'>
+                            <button className=' btn ml-40 p-4'>Edit</button>
                         </div>
-                        </div>
-                      
+                        </div>   
                         
-                <div>
+                <div className='mt-4 bg-gray-200 space-y-3 p-5'>
                       <h2>Quick Check-In</h2>
                     
-                            
-                    <button className='btn bg-base-100 ' onClick={()=>handelClick ("Call")}>   <IoCall />Call</button>
-                    <button className='btn bg-base-100 ' onClick={() =>handelClick("Text")}> <IoDocumentTextSharp />Text</button>
-                    <button className='btn bg-base-100 ' onClick={()=>handelClick ("Video")}> <FaVideo />Video</button>
+                      <div className='flex space-x-4 '>
+                        <div className=' rounded-md '>
+                     <button className='btn bg-base-100 flex flex-col items-center gap-1' 
+                     onClick={()=>handelClick ("Call")}>   
+                     <IoCall />
+                    <span> Call</span></button>
+                   </div>
+                   <div>
+                         <button className='btn bg-base-100 flex flex-col items-center gap-1'
+                          onClick={() =>handelClick("Text")}> <IoDocumentTextSharp />
+                          <span>Text</span>
+                          </button>
+                   </div>
+                   <div>
+                        <button className='btn bg-base-100  flex flex-col items-center gap-1' 
+                        onClick={()=>handelClick ("Video")}> <FaVideo /><span>Viedo</span></button>
+                   </div>
+                        </div>      
+                   
+                    
             </div>
-                </div>
+               </div>
+
+              
+
             </div>
             
             
