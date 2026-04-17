@@ -42,11 +42,6 @@ function Stats() {
   }
    )    
     
-    
-
-
-
-
 
 const data = [
   { name: 'Call', value: 400, fill: '#0088FE' },

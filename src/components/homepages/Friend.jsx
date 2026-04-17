@@ -7,19 +7,19 @@ const Friend = ({friend}) => {
   
     const getStatus = (status)=>{
         if(status === "overdue") return "bg-red-500 text-white w-20 h-7"
-        if(status === "all-most due") return "bg-yellow-500 text-white w-24 h-7";
+        if(status === "al-most due") return "bg-yellow-500 text-white w-24 h-7";
         if(status === "on-track") return"bg-green-500 text-white w-20 h-7";
     }
     return (
         <div className='container mx-auto '>
             
-        <Link to={`/friends/${friend.id}`} className="card bg-blue-900  ">
+        <Link to={`/friends/${friend.id}`} className="card bg-gray-200  ">
        
        
-        <div className="card-body items-center space-y-2 mt-10">
+        <div className="card-body items-center space-y-2 mt-10 ">
              <img
             src={friend.picture}
-            alt={friend.twitterImg} />
+            alt={friend.twitterImg}  className='border border-2 rounded-full p-4'/>
              <h1>{friend.name}</h1>
             <p>{friend.days_since_contact}</p>
          <div className='flex justify-between gap-2'>
